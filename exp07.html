@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Hackathon Verification Form | Tejaswi S Babu</title></head>
+<body>
+  <h1>Inter-Department Hackathon Enrollment</h1>
+  <form action="#" method="post">
+    <p><label for="fullname">Student Name:</label><br><input type="text" id="fullname" name="fullname" required minlength="3" maxlength="50"></p>
+    <p><label for="roll">University Roll No (10 digits):</label><br><input type="text" id="roll" name="roll" required pattern="[0-9]{10}" maxlength="10" placeholder="261099XXXX"></p>
+    <p><label for="email">Chitkara Email:</label><br><input type="email" id="email" name="email" required placeholder="name@chitkara.edu.in"></p>
+    <p><label for="pin">Team Secret PIN (6 to 12 chars):</label><br><input type="password" id="pin" name="pin" required minlength="6" maxlength="12"></p>
+    <p><label for="github">GitHub Profile URL:</label><br><input type="url" id="github" name="github" required placeholder="https://github.com/username"></p>
+    <p><button type="submit">Verify &amp; Register</button></p>
+  </form>
+</body>
+</html>

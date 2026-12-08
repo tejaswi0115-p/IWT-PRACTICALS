@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client-Server Architecture and HTTP Inspection Notes</title>
+  <style>
+    body { max-width: 850px; margin: 40px auto; padding: 0 20px; font-family: Georgia, serif; line-height: 1.6; color: #222; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #777; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Client-Server Architecture and HTTP Inspection Notes</h1>
+  <p><strong>Student:</strong> Tejaswi S Babu<br>
+  <strong>Course:</strong> Introduction to Web Technologies (<code>26CSE0106</code>)</p>
+
+  <h2>1. Client-Server Model</h2>
+  <ul>
+    <li><strong>Client (Browser):</strong> Resolves domain names via DNS, opens a TCP/TLS connection, builds an HTTP request, and parses the returned HTML, CSS, and assets into the DOM.</li>
+    <li><strong>Server:</strong> Listens on port <code>80</code> (HTTP) or <code>443</code> (HTTPS), matches the URL path and method, and returns a status code, response headers, and message body.</li>
+  </ul>
+
+  <h2>2. HTTP Request vs. Response Observed in Browser DevTools</h2>
+  <ol>
+    <li>Opened the <strong>Network</strong> tab (<code>Ctrl+Shift+I</code>), checked <strong>Disable cache</strong>, and loaded <a href="https://developer.mozilla.org/en-US/docs/Web/HTML">https://developer.mozilla.org/en-US/docs/Web/HTML</a>.</li>
+  </ol>
+  <h3>Primary Document Request</h3>
+  <ul>
+    <li><strong>URL:</strong> <code>https://developer.mozilla.org/en-US/docs/Web/HTML</code></li>
+    <li><strong>Method:</strong> <code>GET</code></li>
+    <li><strong>Status Code:</strong> <code>200 OK</code></li>
+    <li><strong>Response Headers:</strong> <code>content-type: text/html; charset=utf-8</code>, <code>cache-control</code>, <code>etag</code></li>
+  </ul>
+  <h3>Subresources Loaded</h3>
+  <p>Additional <code>GET</code> requests for <code>.css</code>, <code>.woff2</code>, <code>.svg</code>, and <code>.js</code> bundles rendered after parsing HTML.</p>
+
+  <h2>3. Common HTTP Status Codes</h2>
+  <table>
+    <thead><tr><th>Code</th><th>Meaning</th><th>Typical Situation</th></tr></thead>
+    <tbody>
+      <tr><td><code>200 OK</code></td><td>Request succeeded</td><td>Document or stylesheet delivered</td></tr>
+      <tr><td><code>304 Not Modified</code></td><td>Cached asset valid</td><td>Browser reuses local copy</td></tr>
+      <tr><td><code>404 Not Found</code></td><td>Missing resource</td><td>T mistyped URL or deleted asset</td></tr>
+      <tr><td><code>500 Internal Server Error</code></td><td>Server fault</td><td>Backend runtime failure</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
